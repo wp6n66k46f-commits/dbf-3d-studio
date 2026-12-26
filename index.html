@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101813">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DBF 3D Studio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>DBF 3D Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0c110e;--panel:#151d18;--line:#2a3930;--green:#8bd7a0;--muted:#aab7ae;--white:#f4f7f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:24px 18px 48px}
+header{display:flex;align-items:center;gap:13px;margin:8px 0 24px}
+.logo{width:48px;height:48px;border-radius:15px;background:var(--green);color:#102016;display:grid;place-items:center;font-weight:900;font-size:18px}
+h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+h2{font-size:17px;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
+input{width:100%;background:#0d1410;border:1px solid var(--line);border-radius:11px;color:var(--white);padding:13px;font-size:16px;outline:none}
+input:focus{border-color:var(--green)}
+.field{min-width:0}.wide{grid-column:1/-1}
+button{width:100%;border:0;border-radius:13px;background:var(--green);color:#102016;font-weight:750;font-size:16px;padding:15px;margin-top:14px}
+.result{background:#1b2a20;border:1px solid #3d6047;border-radius:18px;padding:20px;margin-top:16px}
+.result small{color:#c0d9c6}.price{font-size:36px;font-weight:850;color:var(--green);margin:6px 0 14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #35503d;color:#d8e4da}
+.row span:last-child{font-variant-numeric:tabular-nums;font-weight:650}
+.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}main{padding:18px 14px 36px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">DBF</div><div><h1>DBF 3D Studio</h1><p>Calculadora de custos de impressão 3D</p></div></header>
+<section class="card">
+<h2>Dados da peça</h2>
+<div class="grid">
+<div class="field wide"><label for="piece">Nome da peça</label><input id="piece" placeholder="Ex.: Suporte de toalha"></div>
+<div class="field"><label for="grams">Filamento usado (g)</label><input id="grams" type="number" min="0" step="0.1" value="50"></div>
+<div class="field"><label for="spool">Preço do rolo (R$)</label><input id="spool" type="number" min="0" step="0.01" value="100"></div>
+<div class="field"><label for="weight">Peso do rolo (g)</label><input id="weight" type="number" min="1" step="1" value="1000"></div>
+<div class="field"><label for="hours">Tempo de impressão (h)</label><input id="hours" type="number" min="0" step="0.1" value="3"></div>
+<div class="field"><label for="power">Potência média (W)</label><input id="power" type="number" min="0" step="1" value="100"></div>
+<div class="field"><label for="kwh">Energia (R$/kWh)</label><input id="kwh" type="number" min="0" step="0.01" value="0.90"></div>
+<div class="field"><label for="machine">Custo da máquina (R$)</label><input id="machine" type="number" min="0" step="1" value="2000"></div>
+<div class="field"><label for="life">Vida útil estimada (h)</label><input id="life" type="number" min="1" step="100" value="5000"></div>
+<div class="field"><label for="extras">Outros custos (R$)</label><input id="extras" type="number" min="0" step="0.01" value="0"></div>
+<div class="field wide"><label for="margin">Margem de lucro (%)</label><input id="margin" type="number" min="0" step="1" value="40"></div>
+</div>
+<button id="calc">Calcular preço da peça</button>
+</section>
+<section class="result" aria-live="polite">
+<small>Preço sugerido de venda</small><div class="price" id="sale">R$ 0,00</div>
+<div class="row"><span>Filamento</span><span id="rfil">R$ 0,00</span></div>
+<div class="row"><span>Energia elétrica</span><span id="renergy">R$ 0,00</span></div>
+<div class="row"><span>Desgaste da impressora</span><span id="rmachine">R$ 0,00</span></div>
+<div class="row"><span>Outros custos</span><span id="rextras">R$ 0,00</span></div>
+<div class="row"><span>Custo total</span><span id="rcost">R$ 0,00</span></div>
+<div class="row"><span>Lucro estimado</span><span id="rprofit">R$ 0,00</span></div>
+</section>
+<p class="hint">Cálculo estimado: filamento + energia + desgaste da máquina + outros custos. A margem é aplicada sobre o custo total. Ajuste o preço do kWh e os dados da sua impressora para obter uma estimativa mais fiel. Não inclui taxas de marketplace, embalagem ou impostos, a menos que você os informe em “Outros custos”.</p>
+<footer>DBF 3D Studio · versão inicial</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const val=id=>Math.max(0,Number($(id).value)||0);
+const br=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function calculate(){
+ const grams=val('grams'), spool=val('spool'), weight=Math.max(1,val('weight'));
+ const hours=val('hours'), power=val('power'), kwh=val('kwh');
+ const machine=val('machine'), life=Math.max(1,val('life')), extras=val('extras'), margin=val('margin');
+ const filament=grams*spool/weight;
+ const energy=(power/1000)*hours*kwh;
+ const depreciation=(machine/life)*hours;
+ const cost=filament+energy+depreciation+extras;
+ const sale=cost*(1+margin/100), profit=sale-cost;
+ $('sale').textContent=br(sale);
+ $('rfil').textContent=br(filament);$('renergy').textContent=br(energy);
+ $('rmachine').textContent=br(depreciation);$('rextras').textContent=br(extras);
+ $('rcost').textContent=br(cost);$('rprofit').textContent=br(profit);
+}
+$('calc').addEventListener('click',calculate);
+document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calculate));
+calculate();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body></html>
