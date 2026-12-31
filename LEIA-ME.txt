@@ -1,0 +1,27 @@
+DBF 3D Studio — versão instalável no iPhone (PWA)
+
+IMPORTANTE
+O iPhone instala este projeto como app pela opção "Adicionar à Tela de Início" do Safari.
+Para isso, os arquivos precisam estar publicados em um endereço HTTPS. O ZIP não instala
+diretamente como um aplicativo .ipa e não é um pacote da App Store.
+
+PUBLICAÇÃO GRATUITA COM GITHUB PAGES
+1. Entre em https://github.com e crie uma conta gratuita, se ainda não tiver.
+2. Crie um repositório público chamado dbf-3d-studio.
+3. Envie todos os arquivos desta pasta para a raiz do repositório, mantendo a pasta icons.
+4. No repositório, abra Settings > Pages.
+5. Em Build and deployment, escolha Deploy from a branch.
+6. Selecione a branch main e a pasta /(root), depois clique em Save.
+7. Aguarde a publicação. O GitHub mostrará um endereço HTTPS parecido com:
+   https://SEU-USUARIO.github.io/dbf-3d-studio/
+
+INSTALAR NO IPHONE
+1. Abra o endereço publicado no Safari (não dentro do Instagram ou outro navegador).
+2. Toque no botão Compartilhar.
+3. Escolha "Adicionar à Tela de Início".
+4. Confirme "Adicionar". O ícone DBF 3D Studio aparecerá na tela inicial.
+
+OBSERVAÇÕES
+- A calculadora funciona offline depois que o app carrega e o cache é instalado.
+- Os dados salvos ficam no armazenamento local do navegador/app neste dispositivo.
+- Esta versão não sincroniza automaticamente entre iPhone e computador.

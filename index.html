@@ -2,91 +2,117 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101813">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DBF 3D Studio">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b32">
+<meta name="description" content="Calculadora de custos e preços para impressão 3D.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>DBF 3D Studio</title>
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>DBF 3D Studio | Calculadora</title>
 <style>
-:root{color-scheme:dark;--bg:#0c110e;--panel:#151d18;--line:#2a3930;--green:#8bd7a0;--muted:#aab7ae;--white:#f4f7f4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:760px;margin:auto;padding:24px 18px 48px}
-header{display:flex;align-items:center;gap:13px;margin:8px 0 24px}
-.logo{width:48px;height:48px;border-radius:15px;background:var(--green);color:#102016;display:grid;place-items:center;font-weight:900;font-size:18px}
-h1{font-size:22px;margin:0}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
-h2{font-size:17px;margin:0 0 16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;color:var(--muted);font-size:13px;margin-bottom:7px}
-input{width:100%;background:#0d1410;border:1px solid var(--line);border-radius:11px;color:var(--white);padding:13px;font-size:16px;outline:none}
-input:focus{border-color:var(--green)}
-.field{min-width:0}.wide{grid-column:1/-1}
-button{width:100%;border:0;border-radius:13px;background:var(--green);color:#102016;font-weight:750;font-size:16px;padding:15px;margin-top:14px}
-.result{background:#1b2a20;border:1px solid #3d6047;border-radius:18px;padding:20px;margin-top:16px}
-.result small{color:#c0d9c6}.price{font-size:36px;font-weight:850;color:var(--green);margin:6px 0 14px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #35503d;color:#d8e4da}
-.row span:last-child{font-variant-numeric:tabular-nums;font-weight:650}
-.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:14px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}main{padding:18px 14px 36px}.card{padding:15px}}
+:root{--bg:#f4f7f5;--card:#fff;--ink:#17231f;--muted:#68766f;--green:#245b4b;--green2:#dcebe4;--line:#e2e9e5;--shadow:0 8px 28px #183b3210}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#183b32;color:#fff;padding:24px max(20px,calc((100% - 1050px)/2));}
+header .sub{color:#c8d9d1;font-size:13px;letter-spacing:.12em;font-weight:700}header h1{margin:5px 0 2px;font-size:26px}header p{margin:0;color:#d5e2dc;font-size:14px}
+main{max-width:1050px;margin:22px auto;padding:0 16px 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#53645c;margin-bottom:5px}
+input{width:100%;border:1px solid #d6e0da;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #245b4b18}
+.field{min-width:0}.hint{font-size:11px;color:var(--muted);margin-top:4px}
+.results{background:#183b32;color:white;border-radius:16px;padding:20px;position:sticky;top:14px}
+.results h2{color:#fff}.biglabel{font-size:12px;color:#c6d8d0}.big{font-size:36px;font-weight:800;letter-spacing:-1px;margin:2px 0 16px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #ffffff24;font-size:13px}.line span:first-child{color:#d1dfd8}.line strong{font-variant-numeric:tabular-nums}
+.profit{color:#a9e3c5}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:10px;padding:11px 15px;font-weight:750;font-size:13px;cursor:pointer}
+.primary{background:#d5eadf;color:#183b32}.secondary{background:#eef3f0;color:#28473b}.danger{background:#fbe9e7;color:#913e36}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.saved{margin-top:16px}.saved-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.saved-item small{display:block;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px}
+footer{max-width:1050px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:11px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin-top:14px}.results{position:static;grid-row:1}.card{padding:16px}header{padding:20px 18px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.big{font-size:32px}}
 </style>
 </head>
 <body>
+<header><div class="sub">DBF 3D STUDIO</div><h1>Calculadora de impressão 3D</h1><p>Descubra o custo da peça e tenha uma referência de preço de venda.</p></header>
 <main>
-<header><div class="logo">DBF</div><div><h1>DBF 3D Studio</h1><p>Calculadora de custos de impressão 3D</p></div></header>
-<section class="card">
-<h2>Dados da peça</h2>
-<div class="grid">
-<div class="field wide"><label for="piece">Nome da peça</label><input id="piece" placeholder="Ex.: Suporte de toalha"></div>
-<div class="field"><label for="grams">Filamento usado (g)</label><input id="grams" type="number" min="0" step="0.1" value="50"></div>
-<div class="field"><label for="spool">Preço do rolo (R$)</label><input id="spool" type="number" min="0" step="0.01" value="100"></div>
-<div class="field"><label for="weight">Peso do rolo (g)</label><input id="weight" type="number" min="1" step="1" value="1000"></div>
-<div class="field"><label for="hours">Tempo de impressão (h)</label><input id="hours" type="number" min="0" step="0.1" value="3"></div>
-<div class="field"><label for="power">Potência média (W)</label><input id="power" type="number" min="0" step="1" value="100"></div>
-<div class="field"><label for="kwh">Energia (R$/kWh)</label><input id="kwh" type="number" min="0" step="0.01" value="0.90"></div>
-<div class="field"><label for="machine">Custo da máquina (R$)</label><input id="machine" type="number" min="0" step="1" value="2000"></div>
-<div class="field"><label for="life">Vida útil estimada (h)</label><input id="life" type="number" min="1" step="100" value="5000"></div>
-<div class="field"><label for="extras">Outros custos (R$)</label><input id="extras" type="number" min="0" step="0.01" value="0"></div>
-<div class="field wide"><label for="margin">Margem de lucro (%)</label><input id="margin" type="number" min="0" step="1" value="40"></div>
-</div>
-<button id="calc">Calcular preço da peça</button>
+<section>
+  <div class="card">
+    <h2>1. Dados da peça</h2>
+    <div class="grid">
+      <div class="field"><label for="name">Nome da peça</label><input id="name" placeholder="Ex.: Suporte de toalha"></div>
+      <div class="field"><label for="grams">Filamento usado (g)</label><input id="grams" type="number" min="0" step="0.1" value="50"></div>
+      <div class="field"><label for="filament">Preço do filamento (R$/kg)</label><input id="filament" type="number" min="0" step="0.01" placeholder="Ex.: 100"></div>
+      <div class="field"><label for="hours">Tempo de impressão (horas)</label><input id="hours" type="number" min="0" step="0.1" value="2"></div>
+      <div class="field"><label for="minutes">Minutos adicionais</label><input id="minutes" type="number" min="0" max="59" step="1" value="0"></div>
+      <div class="field"><label for="power">Consumo médio da impressora (kW)</label><input id="power" type="number" min="0" step="0.01" value="0.12"><div class="hint">Estimativa inicial; ajuste se souber o consumo real.</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>2. Outros custos</h2>
+    <div class="grid">
+      <div class="field"><label for="kwh">Energia elétrica (R$/kWh)</label><input id="kwh" type="number" min="0" step="0.001" placeholder="Informe sua tarifa"></div>
+      <div class="field"><label for="extras">Outros custos (R$)</label><input id="extras" type="number" min="0" step="0.01" value="0"><div class="hint">Embalagem, cola, parafusos etc.</div></div>
+      <div class="field"><label for="failure">Reserva para falhas (%)</label><input id="failure" type="number" min="0" step="1" value="5"></div>
+      <div class="field"><label for="labor">Mão de obra (R$)</label><input id="labor" type="number" min="0" step="0.01" value="0"></div>
+      <div class="field"><label for="margin">Lucro sobre o custo (%)</label><input id="margin" type="number" min="0" step="1" value="100"></div>
+      <div class="field"><label for="fee">Taxa de venda (%)</label><input id="fee" type="number" min="0" max="99" step="0.1" value="0"><div class="hint">Marketplace ou maquininha, se houver.</div></div>
+    </div>
+    <p class="note">Preencha o preço do filamento e a tarifa de energia para obter um cálculo mais fiel. A potência é uma estimativa e varia durante a impressão.</p>
+  </div>
 </section>
-<section class="result" aria-live="polite">
-<small>Preço sugerido de venda</small><div class="price" id="sale">R$ 0,00</div>
-<div class="row"><span>Filamento</span><span id="rfil">R$ 0,00</span></div>
-<div class="row"><span>Energia elétrica</span><span id="renergy">R$ 0,00</span></div>
-<div class="row"><span>Desgaste da impressora</span><span id="rmachine">R$ 0,00</span></div>
-<div class="row"><span>Outros custos</span><span id="rextras">R$ 0,00</span></div>
-<div class="row"><span>Custo total</span><span id="rcost">R$ 0,00</span></div>
-<div class="row"><span>Lucro estimado</span><span id="rprofit">R$ 0,00</span></div>
-</section>
-<p class="hint">Cálculo estimado: filamento + energia + desgaste da máquina + outros custos. A margem é aplicada sobre o custo total. Ajuste o preço do kWh e os dados da sua impressora para obter uma estimativa mais fiel. Não inclui taxas de marketplace, embalagem ou impostos, a menos que você os informe em “Outros custos”.</p>
-<footer>DBF 3D Studio · versão inicial</footer>
+<aside>
+  <div class="results">
+    <h2>Resultado estimado</h2>
+    <div class="biglabel">Preço sugerido de venda</div><div class="big" id="sell">R$ 0,00</div>
+    <div class="line"><span>Filamento</span><strong id="rFil">R$ 0,00</strong></div>
+    <div class="line"><span>Energia</span><strong id="rEnergy">R$ 0,00</strong></div>
+    <div class="line"><span>Outros custos</span><strong id="rExtras">R$ 0,00</strong></div>
+    <div class="line"><span>Reserva para falhas</span><strong id="rFailure">R$ 0,00</strong></div>
+    <div class="line"><span>Mão de obra</span><strong id="rLabor">R$ 0,00</strong></div>
+    <div class="line"><span>Custo total</span><strong id="rCost">R$ 0,00</strong></div>
+    <div class="line"><span>Lucro estimado</span><strong class="profit" id="rProfit">R$ 0,00</strong></div>
+    <div class="actions"><button class="primary" id="save">Salvar peça</button><button class="secondary" id="clear">Limpar campos</button></div>
+  </div>
+  <div class="card saved"><h2>Peças salvas</h2><div id="savedList" class="empty">Nenhuma peça salva ainda.</div></div>
+</aside>
 </main>
+<footer>Os valores são estimativas para ajudar na formação de preço. Confira o consumo real, tarifas e taxas aplicáveis antes de definir o preço final. Os dados ficam salvos neste navegador/dispositivo.</footer>
 <script>
+const ids=['name','grams','filament','hours','minutes','power','kwh','extras','failure','labor','margin','fee'];
 const $=id=>document.getElementById(id);
-const val=id=>Math.max(0,Number($(id).value)||0);
-const br=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-function calculate(){
- const grams=val('grams'), spool=val('spool'), weight=Math.max(1,val('weight'));
- const hours=val('hours'), power=val('power'), kwh=val('kwh');
- const machine=val('machine'), life=Math.max(1,val('life')), extras=val('extras'), margin=val('margin');
- const filament=grams*spool/weight;
- const energy=(power/1000)*hours*kwh;
- const depreciation=(machine/life)*hours;
- const cost=filament+energy+depreciation+extras;
- const sale=cost*(1+margin/100), profit=sale-cost;
- $('sale').textContent=br(sale);
- $('rfil').textContent=br(filament);$('renergy').textContent=br(energy);
- $('rmachine').textContent=br(depreciation);$('rextras').textContent=br(extras);
- $('rcost').textContent=br(cost);$('rprofit').textContent=br(profit);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+function calc(){
+ const grams=num('grams'), filament=num('filament'), hours=num('hours')+num('minutes')/60;
+ const f=grams/1000*filament, energy=hours*num('power')*num('kwh');
+ const extras=num('extras'), labor=num('labor'), base=f+energy+extras+labor;
+ const failure=base*num('failure')/100, cost=base+failure;
+ const fee=Math.min(99,num('fee'))/100, target=cost*(1+num('margin')/100);
+ const sell=fee<1?target/(1-fee):0, profit=sell-cost-sell*fee;
+ $('rFil').textContent=brl(f);$('rEnergy').textContent=brl(energy);$('rExtras').textContent=brl(extras);
+ $('rFailure').textContent=brl(failure);$('rLabor').textContent=brl(labor);$('rCost').textContent=brl(cost);
+ $('sell').textContent=brl(sell);$('rProfit').textContent=brl(profit);
+ return {name:$('name').value.trim()||'Peça sem nome',grams,hours,cost,sell,profit};
 }
-$('calc').addEventListener('click',calculate);
-document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calculate));
-calculate();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+ids.forEach(id=>$(id).addEventListener('input',calc));
+function getSaved(){try{return JSON.parse(localStorage.getItem('dbf3d_saved')||'[]')}catch(e){return []}}
+function renderSaved(){
+ const list=getSaved(), el=$('savedList');
+ if(!list.length){el.className='empty';el.textContent='Nenhuma peça salva ainda.';return}
+ el.className='';
+ el.innerHTML=list.map((p,i)=>`<div class="saved-item"><div><strong>${escapeHtml(p.name)}</strong><small>${p.grams} g · ${p.hours.toFixed(1).replace('.',',')} h · custo ${brl(p.cost)}</small><strong>${brl(p.sell)}</strong></div><button class="danger" data-del="${i}" aria-label="Excluir">Excluir</button></div>`).join('');
+ el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{const a=getSaved();a.splice(Number(b.dataset.del),1);localStorage.setItem('dbf3d_saved',JSON.stringify(a));renderSaved()}));
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('save').addEventListener('click',()=>{const p=calc();const a=getSaved();a.unshift({...p,date:new Date().toISOString()});localStorage.setItem('dbf3d_saved',JSON.stringify(a));renderSaved();$('save').textContent='Salvo!';setTimeout(()=>$('save').textContent='Salvar peça',1200)});
+$('clear').addEventListener('click',()=>{ids.forEach(id=>{if(['grams','hours','power','failure','margin','fee','extras','labor','minutes'].includes(id))return;$(id).value=''});$('grams').value=50;$('hours').value=2;$('minutes').value=0;$('power').value=.12;$('extras').value=0;$('failure').value=5;$('labor').value=0;$('margin').value=100;$('fee').value=0;calc()});
+calc();renderSaved();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+}
 </script>
 </body></html>
