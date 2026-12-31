@@ -15,8 +15,9 @@
 <main>
 <section id="calc">
  <form id="form">
+<fieldset><legend>Escolha a impressora</legend><label>Impressora<select name="printer"></select></label></fieldset>
 <fieldset><legend>1. O que vai imprimir</legend><label>Nome da peça<input name="piece" required placeholder="Ex.: suporte de celular"></label><label>Cliente (opcional)<input name="client" ></label><label>Quantidade<input name="qty" type="number" min="1" step="1" value="1"></label></fieldset>
-<fieldset><legend>2. Dados da impressão (por peça)</legend><label>Impressora<select name="printer"></select></label><label>Material<select name="material"></select></label><label>Peso (g)<input name="grams" type="number" min="0" step="any" value="50"></label><label>Horas<input name="hours" type="number" min="0" step="1" value="3"></label><label>Minutos<input name="mins" type="number" min="0" max="59" value="0"></label></fieldset>
+<fieldset><legend>2. Dados da impressão (por peça)</legend><label>Material<select name="material"></select></label><label>Peso (g)<input name="grams" type="number" min="0" step="any" value="50"></label><label>Horas<input name="hours" type="number" min="0" step="1" value="3"></label><label>Minutos<input name="mins" type="number" min="0" max="59" value="0"></label></fieldset>
 <details><summary>3. Custos e lucro</summary><div class="grid"><label>Lucro (%)<input name="profit" type="number" min="0" step="any"></label><label>Desconto (%)<input name="discount" type="number" min="0" step="any" max="100" value="0"></label><label>Frete (R$)<input name="ship" type="number" min="0" step="any" value="0"></label><label>Embalagem (R$)<input name="pack" type="number" min="0" step="any" value="2"></label><label>Extras (R$)<input name="extra" type="number" min="0" step="any" value="0"></label><label>Trabalho manual por peça (min)<input name="work" type="number" min="0" step="any" value="10"></label></div></details>
 <details><summary>Escolher o que entra no preço</summary><div id="toggles" class="grid"></div></details>
 </form>

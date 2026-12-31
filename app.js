@@ -11,20 +11,40 @@ const TOGGLES = {material:'Material', energy:'Energia elétrica', wear:'Desgaste
 const CONFIG = {business:['Nome da empresa','DBF 3D'], phone:['Seu WhatsApp',''], kwh:['Preço do kWh (R$)',0.95], labor:['Hora de trabalho (R$)',20], fail:['Falhas (%)',10], profit:['Lucro padrão (%)',100], fee:['Taxa de venda (%)',5], tax:['Imposto (%)',0], valid:['Validade do orçamento (dias)',7], PLA:['PLA (R$/kg)',100], PETG:['PETG (R$/kg)',110], ABS:['ABS (R$/kg)',95], TPU:['TPU (R$/kg)',160], Resina:['Resina (R$/kg)',180]};
 const MATERIALS = ['PLA','PETG','ABS','TPU','Resina'];
 
+const PRESETS = [
+  {id:'p3', name:'Bambu Lab A1 Mini', watts:80, price:2800, life:6000, maint:0.35},
+  {id:'p2', name:'Bambu Lab A1', watts:100, price:4000, life:6000, maint:0.4},
+  {id:'p4', name:'Bambu Lab P1S', watts:140, price:6500, life:8000, maint:0.5},
+  {id:'p5', name:'Bambu Lab P2S', watts:160, price:7500, life:8000, maint:0.5},
+  {id:'p1', name:'Creality Ender 3', watts:120, price:1200, life:5000, maint:0.3},
+  {id:'p6', name:'Creality Ender-3 V3 SE', watts:110, price:1600, life:5000, maint:0.3},
+  {id:'p7', name:'Creality Ender-3 V3 KE', watts:130, price:2100, life:5000, maint:0.35},
+  {id:'p8', name:'Creality K1C', watts:180, price:4500, life:6000, maint:0.45},
+  {id:'p9', name:'Creality K2 Plus', watts:300, price:11000, life:8000, maint:0.7},
+  {id:'p10', name:'Elegoo Neptune 4 Pro', watts:150, price:2300, life:5000, maint:0.35},
+  {id:'p11', name:'Elegoo Centauri Carbon', watts:180, price:3500, life:6000, maint:0.4},
+  {id:'p12', name:'Anycubic Kobra 3', watts:130, price:2800, life:5000, maint:0.35},
+  {id:'p13', name:'Prusa MK4S', watts:120, price:8000, life:10000, maint:0.4},
+  {id:'p14', name:'Elegoo Mars 5 Ultra (resina)', watts:50, price:2500, life:2000, maint:0.8},
+  {id:'p15', name:'Anycubic Photon Mono M7 (resina)', watts:80, price:3200, life:2000, maint:0.9},
+];
 function defaults() {
   return {
     config: Object.fromEntries(Object.entries(CONFIG).map(([k,v]) => [k, v[1]])),
     toggles: Object.fromEntries(Object.keys(TOGGLES).map(k => [k, true])),
     dark: false,
-    printers: [
-      {id:'p1', name:'Creality Ender 3', watts:120, price:1500, life:5000, maint:0.30},
-      {id:'p2', name:'Bambu Lab A1', watts:100, price:4000, life:6000, maint:0.40}
-    ],
+    printers: PRESETS.map(p => ({...p})), presets: 1,
     quotes: [], sales: []
   };
 }
 function merge(saved) {
   const d = defaults();
+  if (!saved.presets && saved.printers) {
+    const names = new Set(saved.printers.map(p => p.name));
+    const ids = new Set(saved.printers.map(p => p.id));
+    saved.printers = [...saved.printers, ...PRESETS.filter(p => !names.has(p.name) && !ids.has(p.id))];
+    saved.presets = 1;
+  }
   return {...d, ...saved, config:{...d.config, ...saved.config}, toggles:{...d.toggles, ...saved.toggles}};
 }
 let db = defaults();
