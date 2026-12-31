@@ -72,6 +72,7 @@ function calc() {
 
 function render() {
   const r = calc();
+  bar();
   const row = (a,b) => `<div class="row"><span>${a}</span><b>${brl(b)}</b></div>`;
   $('#result').innerHTML = !r.valid ? '<b>Taxa + imposto precisa ser menor que 100%.</b>' :
     `<div>Preço de venda</div><div class="price">${brl(r.total)}</div>${row('Por unidade', r.unit)}
@@ -79,6 +80,7 @@ function render() {
     ${row('Custo de produção', r.cost)}${row('Frete', r.ship)}${row('Desconto', r.discount)}${row('Taxas e impostos', r.fees)}${row(r.gain < 0 ? 'Prejuízo' : 'Lucro líquido', r.gain)}`;
 }
 
+const bar = () => $('#bar').textContent = 'Total: ' + brl(calc().total) + '  (ver detalhes)';
 function shareText(q) {
   const limit = new Date(q.date + 'T12:00'); limit.setDate(limit.getDate() + num(db.config.valid));
   return `*${db.config.business}* - Orçamento\nCliente: ${q.client || '-'}\nPeça: ${q.piece}\nQuantidade: ${q.qty}\nMaterial: ${q.material}\n*Total: ${brl(q.total)}*\nVálido até ${limit.toLocaleDateString('pt-BR')}` + (db.config.phone ? `\nContato: ${db.config.phone}` : '');
@@ -139,6 +141,7 @@ const actions = {
 
 function tab(id) {
   document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  $('#bar').hidden = id !== 'calc';
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
 }
 document.addEventListener('click', async e => {
@@ -163,6 +166,7 @@ $('#save').onclick = () => {
   store(); lists(); toast('Orçamento salvo');
 };
 form.addEventListener('input', render);
+form.addEventListener('invalid', e => e.target.closest('details')?.setAttribute('open', ''), true);
 form.addEventListener('submit', e => e.preventDefault());
 $('#toggles').addEventListener('change', e => { db.toggles[e.target.name] = e.target.checked; store(); render(); });
 $('#configForm').addEventListener('change', e => {
