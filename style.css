@@ -1,32 +1,32 @@
-:root{--bg:#f4faf6;--card:#fff;--ink:#143323;--line:#d3e7da;--green:#137a43;--soft:#e4f4ea}
-body.dark{--bg:#0f1f16;--card:#172b1f;--ink:#edf8f1;--line:#2f4d3a;--soft:#213d2c}
+:root{--bg:#f4f4f4;--card:#fff;--ink:#111111;--line:#d6d6d6;--main:#111111;--soft:#ececec}
+body.dark{--bg:#000000;--card:#141414;--ink:#ffffff;--line:#444444;--soft:#262626}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,Arial,sans-serif}
-header{background:var(--green);color:#fff;padding:16px}
+header{background:var(--main);color:#fff;padding:16px}
 h1,h2,.price{font-family:'Barlow Condensed',Impact,sans-serif;margin:0 0 10px}
-h1{font-size:2.2rem}h1 span{background:#fff;color:var(--green);padding:0 8px;border-radius:6px}
+h1{font-size:2.2rem}h1 span{background:#fff;color:var(--main);padding:0 8px;border-radius:6px}
 nav{display:flex;flex-wrap:wrap;gap:6px}
 nav button{background:transparent;color:#fff;border-color:#fff6;border-radius:20px}
-nav button.on{background:#fff;color:var(--green);font-weight:600}
+nav button.on{background:#fff;color:var(--main);font-weight:600}
 main{max-width:1000px;margin:auto;padding:16px 16px 90px}
 section{display:none}section.on{display:block}
 #calc.on{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:start}
 fieldset,details,#printerForm,#configForm,#result,li{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 14px;padding:16px}
 fieldset,.grid,#printerForm,#configForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-legend,summary{font-weight:600;color:var(--green);font-size:1.1rem}
-body.dark legend,body.dark summary{color:#7fdca4}
+legend,summary{font-weight:600;color:var(--main);font-size:1.1rem}
+body.dark legend,body.dark summary{color:#ffffff}
 legend{float:left;width:100%;grid-column:1/-1}
 summary{cursor:pointer}.grid{margin-top:12px}
 label{display:flex;flex-direction:column;justify-content:end;gap:4px;font-size:.95rem}
 label.check{flex-direction:row;justify-content:start;align-items:center;gap:8px}
 input,select,button{font:inherit;padding:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-width:0;width:100%}
-input[type=checkbox]{width:22px;height:22px;accent-color:var(--green)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--main)}
 button{cursor:pointer;width:auto}
-button.main{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;width:100%;align-self:end}
-:focus-visible{outline:3px solid #3bbf76}
+button.main{background:var(--main);border-color:var(--main);color:#fff;font-weight:600;width:100%;align-self:end}
+:focus-visible{outline:3px solid #888888}
 aside{position:sticky;top:12px}
-#result{border-top:8px solid var(--green)}
+#result{border-top:8px solid var(--main)}
 .price{font-size:3.2rem;background:var(--soft);border-radius:8px;text-align:center;margin:8px 0}
 .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 ul{list-style:none;padding:0}
@@ -36,7 +36,10 @@ li button{margin:10px 6px 0 0;padding:8px 12px;background:var(--soft)}
 #toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;display:none}
 #toast.on{display:block}
 @media(max-width:720px){#calc.on{grid-template-columns:1fr}aside{position:static}
-#bar:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:12px;padding:14px;text-align:center;background:var(--green);color:#fff;border:2px solid #fff;border-radius:30px;font-weight:600;text-decoration:none}}
+#bar:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:12px;padding:14px;text-align:center;background:var(--main);color:#fff;border:2px solid #fff;border-radius:30px;font-weight:600;text-decoration:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .appbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.appbtns button{background:#fff;color:#137a43;font-weight:600}
+.appbtns button{background:#fff;color:#111111;font-weight:600}
+#logoView{display:block;max-width:180px;max-height:100px;background:#fff;padding:6px;margin-bottom:8px}
+body.dark button.main,body.dark header{border:1px solid #fff}
+#form fieldset:first-child label{grid-column:1/-1}

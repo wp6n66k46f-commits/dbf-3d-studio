@@ -6,7 +6,7 @@
 <title>DBF 3D | Orçamentos de impressão 3D</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<meta name="theme-color" content="#137a43">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -45,6 +45,8 @@
  </form><ul id="printerList"></ul></section>
 <section id="config"><h2>Configurações</h2>
  <form id="configForm"></form>
+ <h3>Logo no PDF</h3>
+ <img id="logoView" alt="Seu logo" hidden><label>Escolher imagem<input id="logo" type="file" accept="image/*"></label><button type="button" id="logoDel" hidden>Remover logo</button>
  <h3>Backup</h3>
  <button id="export">Exportar backup</button>
  <label>Restaurar backup<input id="import" type="file" accept=".json"></label>
