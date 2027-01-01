@@ -6,9 +6,13 @@
 <title>DBF 3D | Orçamentos de impressão 3D</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#137a43">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <header><h1>DBF <span>3D</span></h1>
+<div class="appbtns"><button type="button" id="install">⬇ Instalar app</button><button type="button" id="shareApp">Compartilhar app</button></div>
 <nav>
 <button data-tab="calc">Calcular</button><button data-tab="quotes">Orçamentos</button><button data-tab="sales">Vendas</button><button data-tab="printers">Impressoras</button><button data-tab="config">Ajustes</button>
 </nav></header>
@@ -49,5 +53,6 @@
 <a id="bar" href="#result"></a>
 <div id="toast" role="status"></div>
 <script src="app.js"></script>
+<script src="pwa.js"></script>
 </body>
 </html>

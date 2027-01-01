@@ -38,3 +38,5 @@ li button{margin:10px 6px 0 0;padding:8px 12px;background:var(--soft)}
 @media(max-width:720px){#calc.on{grid-template-columns:1fr}aside{position:static}
 #bar:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:12px;padding:14px;text-align:center;background:var(--green);color:#fff;border:2px solid #fff;border-radius:30px;font-weight:600;text-decoration:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.appbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.appbtns button{background:#fff;color:#137a43;font-weight:600}
