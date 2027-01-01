@@ -188,7 +188,7 @@ $('#save').onclick = () => {
 form.addEventListener('input', render);
 form.addEventListener('invalid', e => e.target.closest('details')?.setAttribute('open', ''), true);
 form.addEventListener('submit', e => e.preventDefault());
-$('#toggles').addEventListener('change', e => { db.toggles[e.target.name] = e.target.checked; store(); render(); });
+$('#toggles').addEventListener('change', e => { db.toggles[e.target.name.slice(2)] = e.target.checked; store(); render(); });
 $('#configForm').addEventListener('change', e => {
   const {name, value, checked} = e.target;
   if (name === 'dark') db.dark = checked; else db.config[name] = value;
@@ -223,6 +223,6 @@ $('#import').onchange = async e => {
 };
 
 form.material.innerHTML = MATERIALS.map(m => `<option>${m}</option>`).join('');
-$('#toggles').insertAdjacentHTML('beforeend', Object.entries(TOGGLES).map(([k,l]) => `<label class="check"><input type="checkbox" name="${k}" ${db.toggles[k]?'checked':''}>${l}</label>`).join(''));
+$('#toggles').insertAdjacentHTML('beforeend', Object.entries(TOGGLES).map(([k,l]) => `<label class="check"><input type="checkbox" name="t_${k}" ${db.toggles[k]?'checked':''}>${l}</label>`).join(''));
 form.profit.value = db.config.profit;
 setup(); tab('calc');
