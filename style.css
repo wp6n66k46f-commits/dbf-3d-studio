@@ -43,3 +43,10 @@ li button{margin:10px 6px 0 0;padding:8px 12px;background:var(--soft)}
 #logoView{display:block;max-width:180px;max-height:100px;background:#fff;padding:6px;margin-bottom:8px}
 body.dark button.main,body.dark header{border:1px solid #fff}
 #form fieldset:first-child label{grid-column:1/-1}
+:root,body.dark{color-scheme:dark;--bg:#000;--card:#121212;--ink:#fff;--line:#333;--soft:#222;--main:#fff}
+header,nav button.on,.appbtns button{color:#fff}
+header{background:#000;border-bottom:1px solid #333}
+nav button.on,.appbtns button{background:#fff;color:#000}
+button.main,body.dark button.main,#bar:not([hidden]){background:#fff;color:#000;border-color:#fff}
+legend,summary,body.dark legend,body.dark summary{color:#fff}
+h1 span{color:#000}

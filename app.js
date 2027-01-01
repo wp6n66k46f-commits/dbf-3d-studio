@@ -111,7 +111,7 @@ function lists() {
   const btn = (act,id,label) => `<button data-act="${act}" data-id="${esc(id)}">${label}</button>`;
   $('#quoteList').innerHTML = db.quotes.filter(q => (q.client+' '+q.piece).toLowerCase().includes(term)).map(q =>
     `<li><b>${esc(q.piece)}</b> (${esc(q.qty)} un.) ${esc(q.client)}<br>${br(esc(q.date))}, ${esc(q.printer)}: <b>${brl(q.total)}</b><br>
-    ${btn('share',q.id,'Compartilhar PDF')}${btn('pdf',q.id,'Baixar PDF')}${btn('copy',q.id,'Copiar texto')}${btn('sell',q.id,q.sold?'Vendido ✓':'Marcar como vendido')}${btn('delQ',q.id,'Excluir')}</li>`).join('') || '<li>Nenhum orçamento. Faça um na aba Calcular.</li>';
+    ${btn('share',q.id,'Compartilhar')}${btn('wa',q.id,'WhatsApp')}${btn('copy',q.id,'Copiar')}${btn('sell',q.id,q.sold?'Vendido ✓':'Marcar como vendido')}${btn('delQ',q.id,'Excluir')}</li>`).join('') || '<li>Nenhum orçamento. Faça um na aba Calcular.</li>';
   const m = $('#month').value;
   const sales = db.sales.filter(s => !m || s.saleDate.startsWith(m));
   const sum = k => sales.reduce((a,s) => a + num(s[k]), 0);
@@ -126,61 +126,17 @@ function setup() {
   form.printer.innerHTML = db.printers.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
   if (db.printers.some(p => p.id === sel)) form.printer.value = sel;
   $('#configForm').innerHTML = Object.entries(CONFIG).map(([k,[label]]) =>
-    `<label>${label}<input name="${k}" value="${esc(db.config[k])}" ${['business','phone'].includes(k) ? '' : 'type="number" min="0" step="any"'}></label>`).join('') +
-    `<label class="check"><input type="checkbox" name="dark" ${db.dark?'checked':''}>Modo escuro</label>`;
+    `<label>${label}<input name="${k}" value="${esc(db.config[k])}" ${['business','phone'].includes(k) ? '' : 'type="number" min="0" step="any"'}></label>`).join('');
   document.body.classList.toggle('dark', db.dark);
-  const ok = String(db.config.logo || '').startsWith('data:image/jpeg;base64,');
-  $('#logoView').hidden = $('#logoDel').hidden = !ok;
-  if (ok) $('#logoView').src = db.config.logo;
   render(); lists();
 }
 
-function makePdf(q) {
-  const clean = s => String(s ?? '').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,'-').replace(/\s/g,' ').replace(/[^\x20-\x7e\xa0-\xff]/g,'?').replace(/[\\()]/g,'\\$&');
-  const text = (s, x, y, size = 12, bold = false, color = '0 0 0') => `BT /${bold?'B':'R'} ${size} Tf ${color} rg ${x} ${y} Td (${clean(s)}) Tj ET\n`;
-  const limit = new Date(q.date + 'T12:00'); limit.setDate(limit.getDate() + num(db.config.valid));
-  let c = '0 0 0 rg 0 742 595 100 re f\n' + text(String(db.config.business).slice(0,32), 40, 795, 26, true, '1 1 1') + text('Orçamento nº ' + q.id.toUpperCase(), 40, 768, 12, false, '1 1 1');
-  let y = 705;
-  for (const [label, value] of [['Data', br(q.date)], ['Válido até', limit.toLocaleDateString('pt-BR')], ['Cliente', q.client || '-'], ['Peça', q.piece], ['Quantidade', q.qty], ['Material', q.material], ['Valor por unidade', brl(q.total / q.qty)]]) {
-    c += text(label, 40, y, 12, true);
-    for (const line of String(value).match(/.{1,55}/g) || ['-']) { c += text(line, 190, y); y -= 18; }
-    y -= 10;
-  }
-  c += `0.93 0.93 0.93 rg 40 ${y-55} 515 60 re f\n` + text('TOTAL', 60, y-32, 16, true) + text(brl(q.total), 300, y-35, 26, true);
-  if (db.config.phone) c += text('Contato: ' + db.config.phone, 40, y-90);
-  let logo, w, h;
-  if (String(db.config.logo || '').startsWith('data:image/jpeg;base64,')) {
-    logo = atob(db.config.logo.split(',')[1]); w = num(db.config.logoW); h = num(db.config.logoH);
-    const k = Math.min(140 / w, 70 / h);
-    c += `1 1 1 rg 405 752 150 80 re f\nq ${w*k} 0 0 ${h*k} ${480 - w*k/2} ${792 - h*k/2} cm /L Do Q\n`;
-  }
-
-  const font = n => `<< /Type /Font /Subtype /Type1 /BaseFont /${n} /Encoding /WinAnsiEncoding >>`;
-  const objs = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 4 0 R /B 5 0 R >> ' + (logo ? '/XObject << /L 7 0 R >> ' : '') + '>> /Contents 6 0 R >>',
-    font('Helvetica'), font('Helvetica-Bold'), `<< /Length ${c.length} >>\nstream\n${c}endstream`];
-  if (logo) objs.push(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${logo.length} >>\nstream\n${logo}\nendstream`);
-  let pdf = '%PDF-1.4\n';
-  const at = objs.map((o, i) => { const pos = pdf.length; pdf += `${i+1} 0 obj\n${o}\nendobj\n`; return pos; });
-  const xref = pdf.length;
-  pdf += `xref\n0 ${objs.length+1}\n0000000000 65535 f \n${at.map(p => String(p).padStart(10,'0') + ' 00000 n \n').join('')}trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-  const name = 'orcamento-' + (String(q.piece).normalize('NFD').replace(/[^a-zA-Z0-9]+/g,'-').slice(0,30) || q.id) + '.pdf';
-  return new File([Uint8Array.from(pdf, ch => ch.charCodeAt(0))], name, {type:'application/pdf'});
-}
-function savePdf(q) {
-  const file = makePdf(q), a = document.createElement('a');
-  a.href = URL.createObjectURL(file); a.download = file.name; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-}
-
 const actions = {
-  pdf: q => savePdf(q),
   share: async q => {
-    const file = makePdf(q);
-    if (!navigator.canShare?.({files:[file]})) { savePdf(q); return toast('PDF baixado. Anexe na conversa.'); }
-    try { await navigator.share({files:[file]}); }
-    catch (e) { if (e.name !== 'AbortError') savePdf(q); }
+    if (!navigator.share) return actions.copy(q);
+    try { await navigator.share({text: shareText(q)}); } catch {}
   },
+  wa: q => open('https://wa.me/?text=' + encodeURIComponent(shareText(q)), '_blank'),
   copy: async q => {
     try { await navigator.clipboard.writeText(shareText(q)); toast('Orçamento copiado'); }
     catch { prompt('Copie o orçamento:', shareText(q)); }
@@ -265,19 +221,6 @@ $('#import').onchange = async e => {
   e.target.value = '';
 };
 
-$('#logo').onchange = async e => {
-  try {
-    const img = await createImageBitmap(e.target.files[0]);
-    const k = Math.min(1, 400 / Math.max(img.width, img.height));
-    const cv = document.createElement('canvas');
-    cv.width = Math.max(1, Math.round(img.width * k)); cv.height = Math.max(1, Math.round(img.height * k));
-    const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, cv.width, cv.height);
-    Object.assign(db.config, {logo: cv.toDataURL('image/jpeg', 0.9), logoW: cv.width, logoH: cv.height});
-    store(); setup(); toast('Logo salvo');
-  } catch { toast('Use uma imagem PNG ou JPG'); }
-  e.target.value = '';
-};
-$('#logoDel').onclick = () => { delete db.config.logo; store(); setup(); };
 form.material.innerHTML = MATERIALS.map(m => `<option>${m}</option>`).join('');
 $('#toggles').insertAdjacentHTML('beforeend', Object.entries(TOGGLES).map(([k,l]) => `<label class="check"><input type="checkbox" name="t_${k}" ${db.toggles[k]?'checked':''}>${l}</label>`).join(''));
 form.profit.value = db.config.profit;
